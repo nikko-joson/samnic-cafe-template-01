@@ -1,0 +1,23 @@
+{
+ "display": "Unbounded",
+ "body": "DM Sans",
+ "bg": "#eff1f6",
+ "accents": [
+  "#ff5a1f",
+  "#b93300"
+ ],
+ "nav": "fixed-bottom",
+ "radius": "rounded",
+ "hero": "h1-left-fullmedia",
+ "sections": [
+  "light-2col-img",
+  "light-2col-text",
+  "light-3col-img",
+  "light-1col-img",
+  "light-2col-text"
+ ],
+ "pages": [
+  "/"
+ ],
+ "name": "cafe-tasa"
+}

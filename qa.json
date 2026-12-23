@@ -1,0 +1,62 @@
+{
+ "name": "cafe-tasa",
+ "theme": {
+  "display": "Unbounded",
+  "body": "DM Sans",
+  "nav": "fixed-bottom"
+ },
+ "facts": {
+  "prices": [
+   "₱0",
+   "₱140",
+   "₱150",
+   "₱120",
+   "₱130",
+   "₱135",
+   "₱95",
+   "₱65",
+   "₱55",
+   "₱85",
+   "₱160"
+  ],
+  "phones": [
+   "0917 123 4567"
+  ],
+  "emails": []
+ },
+ "features": [
+  {
+   "name": "order accepts items+name",
+   "page": "/",
+   "steps": [
+    {
+     "click": "button[aria-label='Add one Flat white']"
+    },
+    {
+     "fill": [
+      "#nm",
+      "Test"
+     ]
+    },
+    {
+     "click": "#f button[type=submit]"
+    }
+   ],
+   "expect": {
+    "text": "Sample only"
+   }
+  },
+  {
+   "name": "empty order blocked",
+   "page": "/",
+   "steps": [
+    {
+     "click": "#f button[type=submit]"
+    }
+   ],
+   "expect": {
+    "text": "Add at least one item"
+   }
+  }
+ ]
+}

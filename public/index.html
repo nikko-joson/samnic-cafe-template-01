@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasa Coffee | Build your order, skip the queue (sample site)</title>
+<meta name="description" content="Sample website by Samnic Digital: a neighborhood cafe where you build your order on the page and pick it up when it is ready.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Unbounded";font-weight:600;font-display:swap;src:url(fonts/unbounded-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Unbounded";font-weight:800;font-display:swap;src:url(fonts/unbounded-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:400;font-display:swap;src:url(fonts/dm-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:500;font-display:swap;src:url(fonts/dm-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:700;font-display:swap;src:url(fonts/dm-sans-latin-700-normal.woff2) format("woff2")}
+:root{
+  --bg:#eff1f6;--surface:#ffffff;--ink:#12151c;--mute:#4b5262;--line:#d9dde7;
+  --pop:#ff5a1f;--pop-text:#b93300;--on-pop:#12151c;--shadow:rgba(18,21,28,.10);
+  --ease:cubic-bezier(.22,1,.36,1);--r:18px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1218;--surface:#181c25;--ink:#eef0f6;--mute:#a4abbb;--line:#2a303d;
+  --pop:#ff6a33;--pop-text:#ff8a5c;--on-pop:#12151c;--shadow:rgba(0,0,0,.4);
+}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.55 "DM Sans",system-ui,sans-serif;padding-bottom:110px}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.03em}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;gap:.6rem;border:0;cursor:pointer;font:700 1rem/1 "DM Sans",sans-serif;background:var(--pop);color:var(--on-pop);padding:1.05rem 1.5rem;border-radius:14px;text-decoration:none;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -8px var(--pop)}}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+/* top strip */
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font:800 1.5rem/1 "Unbounded",sans-serif;letter-spacing:-.04em;text-decoration:none}
+.logo i{font-style:normal;color:var(--pop)}
+.open{font-size:.9rem;color:var(--mute);display:flex;align-items:center;gap:.5rem}
+.open b{color:var(--ink)}
+
+/* hero */
+.hero{min-height:calc(100dvh - 76px);display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,64px);align-items:center;padding-bottom:40px}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5.6rem)}
+.hero h1 em{font-style:normal;color:var(--pop-text)}
+.hero p{font-size:1.15rem;max-width:34ch;margin:1.4rem 0 2rem;color:var(--mute)}
+.hero figure{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;max-height:calc(100dvh - 130px);justify-self:end;width:100%;box-shadow:0 30px 60px -30px var(--shadow)}
+.hero figure img{width:100%;height:100%;object-fit:cover}
+
+/* builder */
+section{padding:clamp(56px,9vw,120px) 0}
+.build{display:grid;grid-template-columns:1fr 390px;gap:clamp(24px,4vw,56px);align-items:start}
+.build h2{font-size:clamp(2rem,4.2vw,3.4rem);margin-bottom:.8rem}
+.lead{color:var(--mute);max-width:46ch;margin-bottom:2rem}
+.grp{margin-top:2.4rem}
+.grp h3{font-size:.95rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--pop-text);margin-bottom:.4rem}
+.item{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item b{display:block;font-size:1.08rem;font-weight:700}
+.item small{color:var(--mute);font-size:.92rem}
+.step{display:flex;align-items:center;gap:.4rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px}
+.step button{width:44px;height:44px;border-radius:10px;border:0;background:transparent;color:var(--ink);font:700 1.3rem/1 "DM Sans";cursor:pointer;transition:transform .15s var(--ease),background .2s}
+.step button:active{transform:scale(.9)}
+@media (hover:hover) and (pointer:fine){.step button:hover{background:var(--bg)}}
+.step output{min-width:34px;text-align:center;font-weight:700}
+.price{font-weight:700;margin-right:.8rem;font-variant-numeric:tabular-nums}
+.row-r{display:flex;align-items:center}
+.item.on{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--pop) 10%,transparent))}
+
+/* receipt */
+.receipt{position:sticky;top:20px;background:var(--surface);border-radius:var(--r);padding:26px 24px;box-shadow:0 24px 50px -28px var(--shadow);border:1px solid var(--line)}
+.receipt h3{font-size:1.2rem;margin-bottom:1rem}
+.lines{list-style:none;padding:0;min-height:90px;display:grid;gap:.5rem;margin-bottom:1rem}
+.lines li{display:flex;justify-content:space-between;gap:1rem;font-variant-numeric:tabular-nums}
+.empty{color:var(--mute)}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--line);padding-top:1rem;margin:1rem 0 1.4rem}
+.total strong{font:800 1.8rem/1 "Unbounded";letter-spacing:-.03em}
+label{display:block;font-weight:700;font-size:.92rem;margin-bottom:.35rem}
+input,select{width:100%;font:400 1rem "DM Sans";padding:.85rem 1rem;border-radius:12px;border:1.5px solid var(--mute);background:var(--bg);color:var(--ink);margin-bottom:.2rem}
+.field{margin-bottom:1rem}
+.err{color:#c8230d;font-size:.9rem;min-height:1.3em}
+@media (prefers-color-scheme:dark){.err{color:#ff8f7d}}
+.done{display:none;background:var(--bg);border-radius:14px;padding:1rem;margin-top:1rem;border-left:5px solid var(--pop)}
+.done.show{display:block}
+.note{font-size:.82rem;color:var(--mute);margin-top:.9rem}
+
+/* bakes */
+.bakes{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,80px);align-items:center}
+.bakes figure{border-radius:28px;overflow:hidden;aspect-ratio:3/4}
+.bakes img{width:100%;height:100%;object-fit:cover}
+.bakes h2{font-size:clamp(2rem,4.4vw,3.6rem);margin-bottom:1rem}
+.times{display:grid;grid-template-columns:repeat(3,auto);gap:12px;margin:2rem 0;justify-content:start}
+.times div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1rem 1.3rem}
+.times b{display:block;font:800 1.7rem/1 "Unbounded";letter-spacing:-.04em;color:var(--pop-text)}
+.times span{font-size:.9rem;color:var(--mute)}
+
+/* street */
+.street{padding:0}
+.street .frame{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:21/9;min-height:280px}
+.street img{width:100%;height:100%;object-fit:cover}
+.visit{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,80px);padding-top:clamp(40px,6vw,80px)}
+.visit h2{font-size:clamp(2rem,4.2vw,3.2rem)}
+.hours{list-style:none;padding:0;display:grid;gap:.6rem;max-width:380px}
+.hours li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:.6rem}
+footer{padding:48px 0 20px;color:var(--mute);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* dock */
+.dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:4px;background:color-mix(in srgb,var(--ink) 94%,transparent);color:var(--bg);padding:6px;border-radius:22px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);max-width:calc(100% - 24px)}
+.dock a{color:inherit;text-decoration:none;padding:.8rem 1rem;border-radius:16px;font-weight:500;font-size:.95rem;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){.dock a:hover{background:rgba(127,127,127,.25)}}
+.dock a.btn{color:var(--on-pop)}
+.dock .btn{padding:.8rem 1.1rem;border-radius:16px;font-size:.95rem}
+.dock .btn span{font-variant-numeric:tabular-nums}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.btn,.step button{transition:none}}
+
+@media (max-width:920px){
+  .hero{grid-template-columns:1fr;min-height:0;padding-top:8px}
+  .hero figure{order:-1;aspect-ratio:16/11;max-height:none;justify-self:stretch}
+  .build,.bakes,.visit{grid-template-columns:minmax(0,1fr)}
+  .times b{font-size:1.3rem}
+  .receipt{position:static}
+  .times{grid-template-columns:repeat(3,1fr)}
+  .dock a.hide-s{display:none}
+  .street .frame{aspect-ratio:auto;height:280px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="logo" href="#top" aria-label="Tasa Coffee home">tasa<i>.</i></a>
+    <div class="open"><b>Open today</b> 6:30 AM to 9 PM</div>
+  </div>
+
+  <main id="top">
+    <div class="hero">
+      <div class="rv">
+        <h1>Coffee, <em>queue-free.</em></h1>
+        <p>Build your order here. We start pulling shots when you leave home.</p>
+        <a class="btn" href="#order">Start my order <span aria-hidden="true">&darr;</span></a>
+      </div>
+      <figure class="rv"><img src="img/latte.jpg" width="900" height="1350" alt="Iced oat latte with an orange straw on a pale terrazzo table in morning sun" fetchpriority="high"></figure>
+    </div>
+
+    <section id="order" aria-labelledby="oh">
+      <div class="build">
+        <div>
+          <h2 id="oh" class="rv">Tap to build.</h2>
+          <p class="lead rv">Everything is made to order. Your total updates as you go, and the receipt on the side is what the barista sees.</p>
+          <div id="menu"></div>
+        </div>
+        <aside class="receipt" aria-label="Your order" id="receipt">
+          <h3>Your order</h3>
+          <ul class="lines" id="lines" aria-live="polite"><li class="empty">Nothing yet. Add a drink to begin.</li></ul>
+          <div class="total"><span>Total</span><strong id="total">&#8369;0</strong></div>
+          <form id="f" novalidate>
+            <div class="field">
+              <label for="nm">Name for the cup</label>
+              <input id="nm" name="nm" autocomplete="given-name" aria-describedby="nm-e">
+              <div class="err" id="nm-e"></div>
+            </div>
+            <div class="field">
+              <label for="pk">Pickup</label>
+              <select id="pk" name="pk"><option>In 10 minutes</option><option>In 20 minutes</option><option>In 30 minutes</option><option>In 45 minutes</option></select>
+              <div class="err" id="pk-e"></div>
+            </div>
+            <button class="btn" type="submit" style="width:100%;justify-content:center">Send to the bar</button>
+          </form>
+          <div class="done" id="done" role="status"></div>
+          <p class="note">Sample site: nothing is sent or charged. Items and prices are invented for the demo.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="bakes" aria-labelledby="bh">
+      <div class="bakes">
+        <figure class="rv"><img src="img/pandesal.jpg" width="900" height="1200" alt="Split ube cheese pandesal on a white plate, steam rising from melted cheese" loading="lazy"></figure>
+        <div class="rv">
+          <h2 id="bh">Ube cheese pandesal, out of the oven three times a day.</h2>
+          <p class="lead" style="margin-bottom:0">When the tray is out, it is gone in about an hour. Order ahead and we set yours aside.</p>
+          <div class="times" role="list">
+            <div role="listitem"><b>6:00</b><span>First tray</span></div>
+            <div role="listitem"><b>10:30</b><span>Second tray</span></div>
+            <div role="listitem"><b>3:00</b><span>Merienda tray</span></div>
+          </div>
+          <a class="btn" href="#order">Start my order</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="street rv">
+      <div class="frame"><img src="img/street.jpg" width="1500" height="1000" alt="Corner coffee shop with an orange awning at golden hour, people seated by the windows" loading="lazy"></div>
+    </div>
+
+    <section id="visit" class="visit" aria-labelledby="vh" style="padding-bottom:0">
+      <div class="rv">
+        <h2 id="vh">Find the orange awning.</h2>
+        <p class="lead" style="margin-top:1rem">Corner of Rizal and Mabini, across from the plaza. Park along the side street, we keep the wheelchair ramp clear.</p>
+        <p>Sample address for demonstration only.</p>
+      </div>
+      <ul class="hours rv" aria-label="Opening hours">
+        <li><span>Monday to Friday</span><b>6:30 AM to 9 PM</b></li>
+        <li><span>Saturday</span><b>7 AM to 10 PM</b></li>
+        <li><span>Sunday</span><b>7 AM to 8 PM</b></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer><div class="wrap" style="width:100%"><span>Tasa Coffee is a fictional cafe. Sample website by Samnic Digital.</span><span>AI-generated sample images.</span></div></footer>
+</div>
+
+<nav class="dock" aria-label="Page">
+  <a href="#order">Menu</a>
+  <a href="#bakes" class="hide-s">Bakes</a>
+  <a href="#visit">Visit</a>
+  <a class="btn" href="#receipt" id="dockbtn">Start my order <span id="dockn"></span></a>
+</nav>
+
+<script>
+(function(){
+  var MENU=[
+    {g:"Coffee",items:[["Spanish latte","Sweet condensed milk, double shot",140],["Iced oat latte","Oat milk, a little brown sugar",150],["Kapeng barako pour-over","Batangas beans, bold and smoky",120],["Flat white","Silky, strong, small",130],["Cold brew","Steeped 18 hours",135]]},
+    {g:"Not coffee",items:[["Ube milk","Purple yam, cold milk",130],["Calamansi soda","Fizzy, sharp, a little sweet",95]]},
+    {g:"From the oven",items:[["Ube cheese pandesal","Warm, melted cheese center",65],["Pan de coco","Sweet coconut filling",55],["Ensaymada","Butter, sugar, grated cheese",85],["Tuna melt toastie","Pressed on sourdough",160]]}
+  ];
+  var qty={},menu=document.getElementById("menu"),idx=0,flat=[];
+  MENU.forEach(function(G){
+    var d=document.createElement("div");d.className="grp rv";
+    d.innerHTML="<h3>"+G.g+"</h3>";
+    G.items.forEach(function(it){
+      var i=idx++;flat.push(it);qty[i]=0;
+      var r=document.createElement("div");r.className="item";r.id="it"+i;
+      r.innerHTML='<div><b>'+it[0]+'</b><small>'+it[1]+'</small></div><div class="row-r"><span class="price">&#8369;'+it[2]+'</span><div class="step" role="group" aria-label="'+it[0]+' quantity"><button type="button" aria-label="Remove one '+it[0]+'" data-i="'+i+'" data-d="-1">&minus;</button><output id="q'+i+'">0</output><button type="button" aria-label="Add one '+it[0]+'" data-i="'+i+'" data-d="1">+</button></div></div>';
+      d.appendChild(r);
+    });
+    menu.appendChild(d);
+  });
+  var lines=document.getElementById("lines"),totalEl=document.getElementById("total"),dockn=document.getElementById("dockn");
+  function render(){
+    var t=0,n=0,html="";
+    flat.forEach(function(it,i){var q=qty[i];document.getElementById("q"+i).textContent=q;document.getElementById("it"+i).classList.toggle("on",q>0);if(q){t+=q*it[2];n+=q;html+="<li><span>"+q+" x "+it[0]+"</span><span>&#8369;"+(q*it[2])+"</span></li>"}});
+    lines.innerHTML=html||'<li class="empty">Nothing yet. Add a drink to begin.</li>';
+    totalEl.textContent="\u20B1"+t;dockn.textContent=n?"("+n+")":"";
+  }
+  menu.addEventListener("click",function(e){
+    var b=e.target.closest("button[data-i]");if(!b)return;
+    var i=+b.dataset.i,v=qty[i]+(+b.dataset.d);qty[i]=Math.max(0,Math.min(20,v));render();
+  });
+  var f=document.getElementById("f"),done=document.getElementById("done");
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var nm=document.getElementById("nm"),ne=document.getElementById("nm-e"),pe=document.getElementById("pk-e");
+    var n=Object.values(qty).reduce(function(a,b){return a+b},0);
+    ne.textContent="";pe.textContent="";done.className="done";
+    if(!n){pe.textContent="Add at least one item before sending.";return}
+    if(!nm.value.trim()){ne.textContent="Please add a name so we can call it out.";nm.focus();return}
+    done.textContent="Sample only: "+nm.value.trim()+", your order for "+n+" item"+(n>1?"s":"")+" would be sent now. "+document.getElementById("pk").value+".";
+    done.className="done show";
+  });
+  document.getElementById("dockbtn").addEventListener("click",function(){setTimeout(function(){var n=document.getElementById("nm");if(Object.values(qty).some(Boolean))n.focus({preventScroll:true})},500)});
+  var rv=document.querySelectorAll(".rv");
+  if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12});
+    rv.forEach(function(el){io.observe(el)});
+  }else rv.forEach(function(el){el.classList.add("in")});
+  render();
+})();
+</script>
+</body>
+</html>
